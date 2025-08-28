@@ -10,6 +10,7 @@ import Combine
 
 /// Observable environment object containing all repository protocols
 /// This serves as the primary dependency injection mechanism for SwiftUI
+/// Now also integrates with the navigation system for seamless DI throughout the app
 @MainActor
 public final class DataEnvironment: ObservableObject {
     
@@ -22,6 +23,19 @@ public final class DataEnvironment: ObservableObject {
     // MARK: - Private Properties
     private let container = DIContainer.shared
     private var cancellables = Set<AnyCancellable>()
+    
+    // MARK: - Navigation Integration
+    
+    /// Router instance for navigation (lazy initialization to avoid circular dependency)
+    private var _router: AppRouter?
+    
+    /// Get the app router instance
+    public var router: AppRouter {
+        if _router == nil {
+            _router = AppRouter(dataEnvironment: self)
+        }
+        return _router!
+    }
     
     // MARK: - Initialization
     public init() {
@@ -43,6 +57,31 @@ public final class DataEnvironment: ObservableObject {
                movieRepository != nil &&
                locationRepository != nil &&
                appRepository != nil
+    }
+    
+    /// Generic method to resolve any dependency from the container
+    /// - Parameter type: The type to resolve
+    /// - Returns: The resolved instance
+    /// - Throws: DIError if the dependency cannot be resolved
+    public func resolve<T>(_ type: T.Type) throws -> T {
+        return try container.resolve(type)
+    }
+    
+    // MARK: - Simple Navigation Helper Methods
+    
+    /// Navigate to a route
+    public func navigateTo(_ routePath: RoutePath) {
+        router.navigateTo(routePath)
+    }
+    
+    /// Navigate to a route with arguments
+    public func navigateTo<T: BaseArgument>(_ routePath: RoutePath, arguments: T) {
+        router.navigateTo(routePath, arguments: arguments)
+    }
+    
+    /// Navigate back
+    public func navigateBack() {
+        router.navigateBack()
     }
     
     // MARK: - Private Methods
