@@ -6,8 +6,49 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		253939642E60D0F100A2A4BE /* Data.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 253939622E60D0DF00A2A4BE /* Data.framework */; };
+		253939652E60D0F100A2A4BE /* Data.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 253939622E60D0DF00A2A4BE /* Data.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		253939672E60D0FB00A2A4BE /* Domain.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 253939452E60D09D00A2A4BE /* Domain.framework */; };
+		253939682E60D0FB00A2A4BE /* Domain.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 253939452E60D09D00A2A4BE /* Domain.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		253939442E60D09D00A2A4BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2539393E2E60D09D00A2A4BE /* Domain.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 253938D62E60CD6500A2A4BE;
+			remoteInfo = Domain;
+		};
+		253939612E60D0DF00A2A4BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2539395B2E60D0DF00A2A4BE /* Data.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 253939502E60D0C900A2A4BE;
+			remoteInfo = Data;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		253939662E60D0F100A2A4BE /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				253939682E60D0FB00A2A4BE /* Domain.framework in Embed Frameworks */,
+				253939652E60D0F100A2A4BE /* Data.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		253938BB2E60CCC900A2A4BE /* SwiftUI-Template.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SwiftUI-Template.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2539393E2E60D09D00A2A4BE /* Domain.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Domain.xcodeproj; path = Domain/Domain.xcodeproj; sourceTree = "<group>"; };
+		2539395B2E60D0DF00A2A4BE /* Data.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Data.xcodeproj; path = Data/Data.xcodeproj; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +64,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				253939672E60D0FB00A2A4BE /* Domain.framework in Frameworks */,
+				253939642E60D0F100A2A4BE /* Data.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -34,6 +77,9 @@
 			children = (
 				253938BD2E60CCC900A2A4BE /* SwiftUI-Template */,
 				253938BC2E60CCC900A2A4BE /* Products */,
+				2539393E2E60D09D00A2A4BE /* Domain.xcodeproj */,
+				2539395B2E60D0DF00A2A4BE /* Data.xcodeproj */,
+				253939632E60D0F100A2A4BE /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -43,6 +89,29 @@
 				253938BB2E60CCC900A2A4BE /* SwiftUI-Template.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		2539393F2E60D09D00A2A4BE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				253939452E60D09D00A2A4BE /* Domain.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2539395C2E60D0DF00A2A4BE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				253939622E60D0DF00A2A4BE /* Data.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		253939632E60D0F100A2A4BE /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,6 +124,7 @@
 				253938B72E60CCC900A2A4BE /* Sources */,
 				253938B82E60CCC900A2A4BE /* Frameworks */,
 				253938B92E60CCC900A2A4BE /* Resources */,
+				253939662E60D0F100A2A4BE /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -97,12 +167,39 @@
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 253938BC2E60CCC900A2A4BE /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 2539395C2E60D0DF00A2A4BE /* Products */;
+					ProjectRef = 2539395B2E60D0DF00A2A4BE /* Data.xcodeproj */;
+				},
+				{
+					ProductGroup = 2539393F2E60D09D00A2A4BE /* Products */;
+					ProjectRef = 2539393E2E60D09D00A2A4BE /* Domain.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				253938BA2E60CCC900A2A4BE /* SwiftUI-Template */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		253939452E60D09D00A2A4BE /* Domain.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = Domain.framework;
+			remoteRef = 253939442E60D09D00A2A4BE /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		253939622E60D0DF00A2A4BE /* Data.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = Data.framework;
+			remoteRef = 253939612E60D0DF00A2A4BE /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		253938B92E60CCC900A2A4BE /* Resources */ = {
