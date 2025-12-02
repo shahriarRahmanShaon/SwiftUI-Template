@@ -50,6 +50,7 @@ struct HomeView: View {
                 }
             }
             
+            
             if let error = viewModel.errorMessage {
                 Text(error)
                     .foregroundColor(.red)

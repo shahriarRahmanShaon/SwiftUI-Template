@@ -7,6 +7,8 @@
 
 import SwiftUI
 import Combine
+import Data
+import Domain
 
 @MainActor
 public class AuthViewModel: ObservableObject {

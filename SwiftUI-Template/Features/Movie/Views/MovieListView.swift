@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import Data
+import Domain
 
 struct MovieListView: View {
     @EnvironmentObject var dataEnvironment: DataEnvironment
